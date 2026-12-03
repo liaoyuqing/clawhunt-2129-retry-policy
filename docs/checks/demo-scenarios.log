@@ -1,0 +1,13 @@
+# 四场景演示真实输出
+# 命令：python scripts/demo_scenarios.py
+# 退出码：0
+
+"""text
+# 四场景演示（可注入时钟，无真实等待）
+# 字段：场景 | 期望值 | 实测值 | 结论
+AC1 503/503/200 依次返回 | result={'answer': 'ok'} calls=3 attempt_nos=[1, 2, 3] | result={'answer': 'ok'} calls=3 attempt_nos=[1, 2, 3] | PASS
+AC2 400 不可重试 | calls=1 attempt_nos=[1] code=UPSTREAM_ERROR sleeps=[] | calls=1 attempt_nos=[1] code=UPSTREAM_ERROR sleeps=[] | PASS
+AC3 429 遵守 Retry-After | calls=2 sleeps=[3.0] attempt_nos=[1, 2] | calls=2 sleeps=[3.0] attempt_nos=[1, 2] | PASS
+AC4 剩余不足 1 秒返回 504 | calls=1 status=504 code=UPSTREAM_TIMEOUT sleeps=[] | calls=1 status=504 code=UPSTREAM_TIMEOUT sleeps=[] | PASS
+ALL | 四个场景全部符合预期 | failures=0 | PASS
+"""

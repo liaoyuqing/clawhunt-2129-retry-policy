@@ -89,7 +89,7 @@ python -m pytest -v
 python scripts/collect_evidence.py
 ```
 
-脚本会在 `docs/checks/` 下生成 `pytest-output.txt` 与 `ac-states.log`。
+脚本会在 `docs/checks/` 下生成 `pytest-output.txt`、`ac-states.log` 与 `demo-scenarios.log`。
 
 启动服务（接入层需要调用方注入上游实现）：
 
@@ -245,6 +245,7 @@ class Clock(Protocol):
 
 复现命令与真实输出见 `docs/checks/pytest-output.txt`；
 机读状态表（验收标准 / 状态项 / 期望值 / 实测值 / 证据文件）见 `docs/checks/ac-states.log`。
+四场景演示的真实输出（可注入时钟，无真实等待）见 `docs/checks/demo-scenarios.log`，可单独运行 `python scripts/demo_scenarios.py`。
 
 配套的补充用例：
 
